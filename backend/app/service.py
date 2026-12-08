@@ -26,6 +26,13 @@ def 总览() -> dict:
         "迁成核": 迁成核(con),
     }
     con.close()
+    # feature 12：忙点停机拒切五面（切轨窗/客机档/认领席/迁程眉/迁成核 + 忙拒证/灯）
+    try:
+        from app import busy_cut_service as 忙切
+
+        out["忙切"] = 忙切.忙切快照()
+    except Exception as exc:  # 扩展接线不得拖垮基础总览
+        out["忙切"] = {"ok": False, "err": f"忙切面不可用: {exc}"}
     return out
 
 

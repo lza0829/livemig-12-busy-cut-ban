@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Node / frontend build
+frontend/node_modules/
+frontend/dist/
+
+# 本地运行数据（容器内挂 /data；本地演练用临时目录）
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# 编辑器 / 系统
+.DS_Store
+*.swp
